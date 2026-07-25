@@ -15,6 +15,7 @@ const inter = Inter({
   display: "swap",
 });
 
+export const dynamic = "force-dynamic";
 export const metadata = constructMetadata();
 
 export default function RootLayout({

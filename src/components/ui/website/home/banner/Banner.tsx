@@ -41,7 +41,7 @@ const Banner = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="text-sm md:text-lg text-white/90 max-w-2xl mb-6 leading-relaxed font-light font-semibold"
+          className="text-sm md:text-lg text-white/90 max-w-2xl mb-6 leading-relaxed font-light"
         >
           Drive elegance and power choose from our premium collection of luxury vehicles, designed for unmatched comfort and performance.
         </motion.p>

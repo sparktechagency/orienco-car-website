@@ -65,6 +65,7 @@ export async function apiRequest<T = any>(
   };
 
   const config: RequestInit = {
+    cache: "no-store",
     ...options,
     headers,
   };
