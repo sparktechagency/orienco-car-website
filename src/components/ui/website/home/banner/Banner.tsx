@@ -33,7 +33,8 @@ const Banner = () => {
           className="text-4xl md:text-6xl lg:text-8xl font-semibold italic text-white mb-6 tracking-tight"
         // style={{ textShadow: "0 4px 12px rgba(0,0,0,0.3)" }}
         >
-          Luxury Car for Rental
+          {/* Luxury Car for Rental */}
+          Fahim Testing Site
         </motion.h1>
 
         <motion.p
