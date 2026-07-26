@@ -40,8 +40,8 @@ const TeamSection = ({ members = [] }: TeamSectionProps) => {
         </div>
 
         {/* Team Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {members.map((member, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[...members].reverse()?.map((member, index) => (
             <motion.div
               key={member._id}
               initial={{ opacity: 0, y: 30 }}
@@ -49,7 +49,7 @@ const TeamSection = ({ members = [] }: TeamSectionProps) => {
               whileHover="hover"
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="group relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl bg-muted cursor-pointer"
+              className="group relative aspect-4/5 rounded-4xl overflow-hidden shadow-2xl bg-muted cursor-pointer"
             >
               <motion.div
                 variants={{
@@ -70,7 +70,7 @@ const TeamSection = ({ members = [] }: TeamSectionProps) => {
               </motion.div>
               
               {/* Bottom Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
 
               {/* Text Content */}
               <div className="absolute bottom-8 left-8 right-8 text-white space-y-2">

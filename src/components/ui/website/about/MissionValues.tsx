@@ -1,46 +1,40 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Diamond, Handshake, Shield, Clock, Globe, MapPin } from "lucide-react";
+import { Diamond, Briefcase, ThumbsUp, ShieldCheck, Sparkles, Award } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Typography from "@/components/ui/Typography";
 
 const values = [
   {
+    icon: Award,
+    title: "Excellence",
+    description: "We deliver top-tier service and maintain the highest standards in our vehicles and customer experience.",
+  },
+  {
     icon: Diamond,
-    title: "Uncompromising Quality",
-    description:
-      "Every vehicle in our fleet is meticulously maintained, detailed, and inspected before each delivery to ensure flawless condition.",
+    title: "Luxury & Comfort",
+    description: "We are committed to providing a refined, stylish, and comfortable journey for every client.",
   },
   {
-    icon: Handshake,
-    title: "White-Glove Service",
-    description:
-      "From airport deliveries to 24/7 concierge support, we anticipate your needs and handle the details so you can focus on the drive.",
+    icon: Briefcase,
+    title: "Professionalism",
+    description: "We uphold respect, punctuality, and discretion in every interaction.",
   },
   {
-    icon: Shield,
-    title: "Absolute Discretion",
-    description:
-      "We value the privacy of our high-profile clients, offering completely confidential booking and delivery processes.",
+    icon: ThumbsUp,
+    title: "Customer Satisfaction",
+    description: "We go above and beyond to meet and exceed client expectations.",
   },
   {
-    icon: Clock,
-    title: "Effortless Convenience",
-    description:
-      "Time is the ultimate luxury. We've streamlined our reservation and return processes to be as quick and seamless as possible.",
+    icon: ShieldCheck,
+    title: "Reliability",
+    description: "Our clients can depend on us for consistent, high-quality service at all times.",
   },
   {
-    icon: Globe,
-    title: "Global Standards",
-    description:
-      "Whether you're driving in Los Angeles, Miami, or Dubai, expect the exact same level of Orienco excellence and attention to detail.",
-  },
-  {
-    icon: MapPin,
-    title: "Curated Experiences",
-    description:
-      "We don't just hand over the keys. We provide curated driving routes and recommendations tailored to the specific vehicle you've chosen.",
+    icon: Sparkles,
+    title: "Attention to Detail",
+    description: "From vehicle condition to customer service, we ensure every detail reflects our commitment to quality.",
   },
 ];
 
@@ -48,7 +42,71 @@ const MissionValues = () => {
   return (
     <section className="py-24 bg-white overflow-hidden">
       <Container>
-        {/* Header */}
+        {/* Intro Section */}
+        <div className="max-w-4xl mx-auto text-center mb-20 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <Typography
+              variant="h2"
+              className="italic font-bold text-3xl md:text-5xl lg:text-6xl text-foreground mb-8"
+            >
+              Where Every Journey Feels First Class
+            </Typography>
+            <div className="space-y-6 text-muted-foreground text-lg leading-relaxed px-4">
+              <p>
+                Orienco Luxury Car Rental is a premium mobility service designed for clients who value comfort, elegance, and exceptional experiences. As part of the Orienco Inc. family, the company offers a curated fleet of high-end vehicles tailored to meet the needs of both personal and corporate clients.
+              </p>
+              <p>
+                From business travel to special occasions, Orienco Luxury Car Rental provides more than just transportation—it delivers a statement of style and class. Each vehicle is maintained to the highest standards, ensuring safety, performance, and luxury at every turn.
+              </p>
+              <p>
+                Our commitment to excellence is reflected in our personalized customer service, flexible rental options, and attention to detail. Whether for short-term hire or long-term arrangements, we strive to exceed expectations and redefine the luxury car rental experience.
+              </p>
+              <p className="font-semibold text-foreground pt-4 text-xl">
+                At Orienco Luxury Car Rental, we don&apos;t just drive you—we elevate your journey.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Mission & Vision */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-24">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="p-10 rounded-3xl bg-muted/30 border border-gray-100"
+          >
+            <Typography variant="h4" className="italic font-bold text-2xl mb-4">
+              Our Mission
+            </Typography>
+            <Typography variant="p" className="text-muted-foreground leading-relaxed text-lg">
+              To provide premium, reliable, and comfortable transportation services that deliver an exceptional luxury experience, tailored to meet the needs of every client and occasion.
+            </Typography>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="p-10 rounded-3xl bg-muted/30 border border-gray-100"
+          >
+            <Typography variant="h4" className="italic font-bold text-2xl mb-4">
+              Our Vision
+            </Typography>
+            <Typography variant="p" className="text-muted-foreground leading-relaxed text-lg">
+              To be a leading luxury mobility brand recognized for elegance, professionalism, and outstanding customer service, setting the benchmark for high-end car hire experiences across regions.
+            </Typography>
+          </motion.div>
+        </div>
+
+        {/* Values Header */}
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -58,17 +116,9 @@ const MissionValues = () => {
           >
             <Typography
               variant="h2"
-              className="italic font-bold text-4xl md:text-5xl lg:text-7xl text-foreground mb-8"
+              className="italic font-bold text-4xl md:text-5xl text-foreground mb-8"
             >
-              Our Mission and the Values That Drive Us
-            </Typography>
-            <Typography
-              variant="p"
-              className="text-muted-foreground text-lg leading-relaxed px-4"
-            >
-              Our mission is to provide an effortless, high-end rental experience
-              that matches the prestige of the vehicles we offer. These core
-              values guide every interaction.
+              Our Values
             </Typography>
           </motion.div>
         </div>

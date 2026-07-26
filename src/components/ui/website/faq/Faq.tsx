@@ -8,7 +8,7 @@ const Faq = () => {
             <div className="container mx-auto px-4 md:px-6">
                 <SSRFetch<ApiResponse<FAQ[]>> endpoint="/faq?platform=carRental">
                     {(response) => (
-                        <FaqContent faqs={response.data} />
+                        <FaqContent faqs={response.data ? [...response.data].reverse() : []} />
                     )}
                 </SSRFetch>
             </div>

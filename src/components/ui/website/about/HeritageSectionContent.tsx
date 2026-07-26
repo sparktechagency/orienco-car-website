@@ -37,13 +37,13 @@ const HeritageSectionContent = ({ heritageItems }: HeritageSectionContentProps) 
               viewport={{ once: true }}
               className={cn("relative", !isEven && "lg:order-2")}
             >
-              <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl group">
+              <div className="relative aspect-4/5 rounded-4xl overflow-hidden shadow-2xl group">
                 <Image
                   src={getImageUrl(item.image)}
                   alt={item.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.33,1,0.68,1)] scale-100 group-hover:scale-110 will-change-transform transform-gpu"
+                  className="object-cover transition-transform duration-1200 ease-[cubic-bezier(0.33,1,0.68,1)] scale-100 group-hover:scale-110 will-change-transform transform-gpu"
                   unoptimized
                 />
               </div>

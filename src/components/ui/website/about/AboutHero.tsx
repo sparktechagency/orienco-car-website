@@ -6,7 +6,7 @@ import aboutHeroImg from "@/assets/about/aboutBanner.png";
 
 const AboutHero = () => {
   return (
-    <section className="relative w-full h-[60vh] md:h-[100vh] overflow-hidden">
+    <section className="relative w-full h-[60vh] md:h-screen overflow-hidden">
       {/* Hero Image */}
       <motion.div
         initial={{ scale: 1.1, opacity: 0 }}
@@ -39,7 +39,7 @@ const AboutHero = () => {
       </div>
 
       {/* Decorative Gradient Overlay at bottom */}
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent z-20" />
+      <div className="absolute bottom-0 left-0 w-full h-32 bg-linear-to-t from-white to-transparent z-20" />
     </section>
   );
 };
