@@ -10,6 +10,7 @@ import { Globe, Play, Share2, Users } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { FaFacebookF } from "react-icons/fa6";
 import { BsInstagram, BsTwitter, BsYoutube } from "react-icons/bs";
+import { ContactInfoData } from "@/types";
 
 const iconMap = {
   twitter: BsTwitter || Globe,
@@ -18,7 +19,31 @@ const iconMap = {
   youtube: BsYoutube || Play,
 };
 
-export default function Footer() {
+interface FooterProps {
+  contactData?: ContactInfoData;
+}
+
+export default function Footer({ contactData }: FooterProps) {
+  // Create dynamic sections by merging hardcoded navigation with dynamic contactData
+  const dynamicSections = footerSections.map((section) => {
+    if (section.title === "Business Hours" && contactData?.openHours) {
+      return {
+        ...section,
+        links: contactData.openHours.split(', ').map(time => ({ label: time, href: '#' }))
+      };
+    }
+    if (section.title === "Contact Info" && (contactData?.phoneNumber || contactData?.email)) {
+      return {
+        ...section,
+        links: [
+          { label: contactData.phoneNumber || '', href: `tel:${contactData.phoneNumber?.split('/')[0].trim() || ''}` },
+          { label: contactData.email || '', href: `mailto:${contactData.email || ''}` },
+        ].filter(l => l.label)
+      };
+    }
+    return section;
+  });
+
   return (
     <footer className="bg-white border-t border-border pt-16 pb-48 md:pb-48 relative overflow-hidden mt-auto">
       <Container>
@@ -45,7 +70,7 @@ export default function Footer() {
           </div>
 
           {/* Links Sections */}
-          {footerSections.map((section) => (
+          {dynamicSections.map((section) => (
             <div key={section.title} className="space-y-6">
               <Typography variant="h6" className="font-semibold text-lg text-foreground">
                 {section.title}
@@ -99,13 +124,13 @@ export default function Footer() {
 
       {/* Background Decorative Text */}
       <div className="absolute inset-x-0 bottom-0 select-none pointer-events-none flex justify-center z-0 overflow-hidden h-64 items-end">
-        <h2 className="text-[12vw] font-black tracking-[-0.03em] whitespace-nowrap text-black/[0.06] uppercase leading-none translate-y-[25%] pointer-events-none">
+        <h2 className="text-[12vw] font-black tracking-[-0.03em] whitespace-nowrap text-black/6 uppercase leading-none translate-y-[25%] pointer-events-none">
           ORIENCO CAR RENTAL
         </h2>
       </div>
 
       {/* Background Gradient for Decorative Text */}
-      <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-white via-white/10 to-transparent pointer-events-none z-[1]" />
+      <div className="absolute bottom-0 left-0 w-full h-40 bg-linear-to-t from-white via-white/10 to-transparent pointer-events-none z-1" />
     </footer>
   );
 }
